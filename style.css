@@ -1,0 +1,610 @@
+/* ==========================================================================
+   Gesserit.org
+   Visual reference: Luther's 95 Theses (1517 printing) — aged rag paper,
+   letterpress ink, rubricated red, gilt-ruled border, woodcut initial.
+   The document is set as 15 discrete leaves, each carrying its own footnotes.
+   ========================================================================== */
+
+:root {
+  /* Ink & rubric */
+  --ink:        #241d16;   /* warm letterpress black */
+  --ink-soft:   #463b2f;
+  --ink-faint:  #7d6f5c;
+  --rubric:     #8c1b12;   /* dark red — masthead, initial, ornaments */
+  --rubric-dp:  #6d1410;
+  --gilt:       #a8823c;   /* border rule ochre */
+
+  /* Paper */
+  --paper:      #e6d9ba;   /* the desk / surround */
+  --leaf:       #f4ead3;   /* the printed leaf */
+
+  /* Measure & rhythm */
+  --measure:    44rem;
+  --leading:    1.6;
+
+  --rule:       rgba(75, 56, 32, 0.3);
+
+  /* Fine paper grain */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)'/%3E%3C/svg%3E");
+
+  /* Coarser laid-fibre grain for the leaves */
+  --fibre: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.03 0.6' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='420' height='420' filter='url(%23f)'/%3E%3C/svg%3E");
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 2.5rem;
+}
+
+body {
+  margin: 0;
+  font-family: "EB Garamond", Garamond, "Adobe Garamond Pro", "Palatino Linotype",
+               Palatino, Georgia, "Times New Roman", serif;
+  font-size: clamp(1.02rem, 0.94rem + 0.38vw, 1.16rem);
+  line-height: var(--leading);
+  color: var(--ink);
+  background-color: var(--paper);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  font-kerning: normal;
+  font-variant-ligatures: common-ligatures;
+}
+
+/* --------------------------------------------------------------------------
+   1. The surround: aged paper — mottling, foxing, edge-darkening, grain
+   -------------------------------------------------------------------------- */
+
+.site {
+  position: relative;
+  min-height: 100vh;
+  padding: clamp(1.5rem, 5vw, 4rem) clamp(0.75rem, 4vw, 3rem) clamp(2rem, 6vw, 4.5rem);
+
+  background-color: var(--paper);
+  background-image:
+    /* foxing / age spots */
+    radial-gradient(ellipse 8rem 5rem  at 12% 6%,  rgba(150,108,58,0.14), rgba(150,108,58,0) 70%),
+    radial-gradient(ellipse 11rem 7rem at 88% 19%, rgba(150,108,58,0.12), rgba(150,108,58,0) 70%),
+    radial-gradient(ellipse 7rem 9rem  at 5% 44%,  rgba(139,98,50,0.13),  rgba(139,98,50,0) 72%),
+    radial-gradient(ellipse 13rem 8rem at 95% 61%, rgba(150,108,58,0.11), rgba(150,108,58,0) 70%),
+    radial-gradient(ellipse 9rem 6rem  at 20% 86%, rgba(139,98,50,0.12),  rgba(139,98,50,0) 72%),
+    radial-gradient(ellipse 10rem 6rem at 76% 95%, rgba(150,108,58,0.11), rgba(150,108,58,0) 70%),
+    /* broad tonal mottling */
+    radial-gradient(ellipse 70% 55% at 50% 28%, rgba(255,248,228,0.50), rgba(255,248,228,0) 75%),
+    radial-gradient(ellipse 60% 50% at 18% 74%, rgba(255,248,228,0.32), rgba(255,248,228,0) 75%),
+    /* darkened edges, as on a bound leaf */
+    linear-gradient(90deg,  rgba(120,86,44,0.22) 0%, rgba(120,86,44,0) 10%, rgba(120,86,44,0) 90%, rgba(120,86,44,0.22) 100%),
+    linear-gradient(180deg, rgba(120,86,44,0.18) 0%, rgba(120,86,44,0) 8%,  rgba(120,86,44,0) 92%, rgba(120,86,44,0.20) 100%);
+  background-attachment: fixed;
+}
+
+/* grain overlay — above the wash, below the text */
+.site::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: var(--grain);
+  background-size: 260px 260px;
+  opacity: 0.09;
+  mix-blend-mode: multiply;
+}
+
+/* --------------------------------------------------------------------------
+   2. Masthead — sits on the bare paper, above the gathering of leaves
+   -------------------------------------------------------------------------- */
+
+.masthead {
+  position: relative;
+  z-index: 1;
+  max-width: var(--measure);
+  margin: 0 auto clamp(1.75rem, 5vw, 3.25rem);
+  padding: clamp(1rem, 3vw, 2rem) 0 0;
+  text-align: center;
+}
+
+.masthead-rule {
+  margin: 0 0 1.3rem;
+  line-height: 0;
+}
+
+.masthead-rule span {
+  display: inline-block;
+  width: min(11rem, 45%);
+  height: 3px;
+  border-top: 1px solid var(--rubric);
+  border-bottom: 1px solid var(--rubric);
+  opacity: 0.62;
+}
+
+.sitename {
+  margin: 0;
+  font-size: clamp(2rem, 1.15rem + 4.1vw, 3.5rem);
+  font-weight: 500;
+  line-height: 1.06;
+  color: var(--rubric);
+  letter-spacing: 0.055em;
+  text-indent: 0.055em;      /* offsets the trailing letterspace, keeps optical centre */
+  font-variant: small-caps;
+  text-shadow: 0 1px 0 rgba(255, 252, 240, 0.5);
+}
+
+.masthead-orn {
+  margin: 1.1rem 0 0;
+  font-size: 0.62em;
+  color: var(--rubric);
+  opacity: 0.72;
+  letter-spacing: 0.5em;
+  text-indent: 0.5em;
+}
+
+/* --------------------------------------------------------------------------
+   3. The gathering — 15 leaves, separated by a clear gap
+   -------------------------------------------------------------------------- */
+
+.paper {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.5rem, 4vw, 3rem);
+}
+
+.leaf {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: min(90vh, 58rem);
+  max-width: var(--measure);
+  width: 100%;
+  margin: 0 auto;
+  padding: clamp(1.75rem, 5vw, 3.75rem) clamp(1.25rem, 5vw, 3.5rem) clamp(1.25rem, 3vw, 2rem);
+
+  background-color: var(--leaf);
+  background-image: var(--fibre);
+  background-size: 420px 420px;
+  background-blend-mode: multiply;
+
+  border: 1px solid rgba(75, 56, 32, 0.5);
+  box-shadow:
+    0 0 0 1px rgba(255, 250, 235, 0.5) inset,
+    0 1rem 2.5rem rgba(58, 40, 18, 0.15),
+    0 0.2rem 0.6rem rgba(58, 40, 18, 0.09);
+}
+
+/* inner ochre rule — the gilt band of the reference binding */
+.leaf::before {
+  content: "";
+  position: absolute;
+  inset: clamp(0.4rem, 1.2vw, 0.8rem);
+  border: 1px solid var(--gilt);
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+/* hairline companion rule, inboard of the gilt */
+.leaf::after {
+  content: "";
+  position: absolute;
+  inset: clamp(0.6rem, 1.65vw, 1.1rem);
+  border: 1px solid rgba(75, 56, 32, 0.22);
+  pointer-events: none;
+}
+
+.leaf-body { flex: 1 1 auto; }
+
+/* folio */
+.folio {
+  flex: 0 0 auto;
+  margin: clamp(1.25rem, 3vw, 1.9rem) 0 0;
+  text-align: center;
+  font-size: 0.8em;
+  color: var(--ink-faint);
+  letter-spacing: 0.1em;
+}
+
+.folio span {
+  display: inline-block;
+  padding: 0 0.9em;
+  position: relative;
+}
+
+.folio span::before,
+.folio span::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 0.85em;
+  border-top: 1px solid var(--rule);
+}
+
+.folio span::before { right: 100%; }
+.folio span::after  { left: 100%; }
+
+/* --------------------------------------------------------------------------
+   4. Document head (leaf 1 only)
+   -------------------------------------------------------------------------- */
+
+.doc-head {
+  text-align: center;
+  margin: 0 0 clamp(1.75rem, 4.5vw, 2.75rem);
+  padding-bottom: clamp(1.2rem, 3vw, 1.65rem);
+  border-bottom: 1px solid var(--rule);
+}
+
+.doc-title {
+  margin: 0 0 0.55rem;
+  font-size: clamp(1.5rem, 1.1rem + 1.85vw, 2.15rem);
+  font-weight: 600;
+  line-height: 1.18;
+  letter-spacing: 0.012em;
+  color: var(--ink);
+}
+
+.doc-author {
+  margin: 0 0 0.5rem;
+  font-variant: small-caps;
+  letter-spacing: 0.16em;
+  text-indent: 0.16em;
+  font-size: 0.95em;
+  color: var(--ink-soft);
+}
+
+.doc-date,
+.doc-dateline {
+  margin: 0;
+  font-style: italic;
+  font-size: 0.88em;
+  line-height: 1.5;
+  color: var(--ink-faint);
+}
+
+/* --------------------------------------------------------------------------
+   5. Body copy
+   -------------------------------------------------------------------------- */
+
+/* direct children only — the paragraphs inside .doc-head keep their own
+   centred, unindented treatment */
+.leaf-body > p {
+  margin: 0;
+  text-indent: 1.65em;
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  orphans: 2;
+  widows: 2;
+}
+
+/* flush-left: the opening paragraph, the first after an ornament, and any
+   paragraph carried over from the foot of the previous leaf */
+.doc-head + p,
+.divider + p,
+p.cont {
+  text-indent: 0;
+}
+
+.leaf-body em { font-style: italic; }
+
+.leaf-body strong {
+  font-weight: 600;
+  letter-spacing: 0.004em;
+}
+
+/* Woodcut initial, after the ornamented "D" of the reference */
+.doc-head + p::first-letter {
+  float: left;
+  margin: 0.06em 0.5rem 0 0;
+  padding: 0.06em 0.16em 0;
+  font-size: 3.55em;
+  line-height: 0.82;
+  font-weight: 600;
+  color: var(--rubric);
+  border: 1px solid rgba(140, 27, 18, 0.42);
+  background-color: rgba(140, 27, 18, 0.045);
+  text-shadow: 0 1px 0 rgba(255, 252, 240, 0.55);
+}
+
+/* Section ornament */
+.divider {
+  margin: clamp(1.7rem, 4vw, 2.6rem) 0;
+  text-align: center;
+  color: var(--rubric);
+  opacity: 0.75;
+  font-size: 0.78em;
+  letter-spacing: 0.62em;
+  text-indent: 0.62em;
+  line-height: 1;
+}
+
+/* Page-number artefacts carried over from the manuscript */
+.pagenum {
+  font-size: 0.62em;
+  line-height: 0;
+  vertical-align: super;
+  color: var(--ink-faint);
+  opacity: 0.7;
+}
+
+.pagecount {
+  margin-top: clamp(1.75rem, 4vw, 2.5rem) !important;
+  text-align: right !important;
+  text-indent: 0 !important;
+  font-variant: small-caps;
+  letter-spacing: 0.13em;
+  font-size: 0.82em;
+  color: var(--ink-faint);
+}
+
+/* --------------------------------------------------------------------------
+   6. Footnotes — set at the foot of the leaf that cites them
+   -------------------------------------------------------------------------- */
+
+.fn-ref {
+  font-size: 0.68em;
+  line-height: 0;
+  vertical-align: super;
+}
+
+.fn-ref a {
+  color: var(--rubric);
+  text-decoration: none;
+  padding: 0 0.08em;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.fn-ref a:hover,
+.fn-ref a:focus-visible {
+  color: var(--rubric-dp);
+  background-color: rgba(140, 27, 18, 0.12);
+}
+
+.leaf-notes {
+  flex: 0 0 auto;
+  margin-top: clamp(1.5rem, 3.5vw, 2.25rem);
+  padding-top: 0.9rem;
+  position: relative;
+  font-size: 0.83em;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+/* the short foot-rule of a printed page, not a full-width border */
+.leaf-notes::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 33%;
+  max-width: 12rem;
+  border-top: 1px solid rgba(75, 56, 32, 0.55);
+}
+
+.leaf-notes ol {
+  margin: 0;
+  padding-left: 1.8em;
+}
+
+.leaf-notes li {
+  margin-bottom: 0.6em;
+  padding-left: 0.2em;
+  text-align: justify;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+
+.leaf-notes li:last-child { margin-bottom: 0; }
+
+.leaf-notes li::marker {
+  color: var(--rubric);
+  font-size: 0.92em;
+}
+
+.fn-back {
+  margin-left: 0.3em;
+  color: var(--rubric);
+  text-decoration: none;
+  font-size: 0.95em;
+  opacity: 0.65;
+  transition: opacity 0.2s ease;
+}
+
+.fn-back:hover,
+.fn-back:focus-visible { opacity: 1; }
+
+/* brief rubric wash when a note (or its reference) is jumped to */
+.leaf-notes li:target,
+.fn-ref a:target {
+  animation: mark 1.9s ease-out 1;
+  border-radius: 2px;
+}
+
+.leaf-notes li:target:focus,
+.fn-ref a:target:focus { outline: none; }
+
+@keyframes mark {
+  0%, 22% { background-color: rgba(140, 27, 18, 0.16); }
+  100%    { background-color: rgba(140, 27, 18, 0); }
+}
+
+/* --------------------------------------------------------------------------
+   7. Colophon
+   -------------------------------------------------------------------------- */
+
+.colophon {
+  position: relative;
+  z-index: 1;
+  max-width: var(--measure);
+  margin: clamp(2rem, 5vw, 3.25rem) auto 0;
+  text-align: center;
+}
+
+.colophon-orn {
+  margin: 0 0 0.65rem;
+  font-size: 0.6em;
+  color: var(--rubric);
+  opacity: 0.6;
+  letter-spacing: 0.5em;
+  text-indent: 0.5em;
+}
+
+.colophon-name {
+  margin: 0;
+  font-variant: small-caps;
+  letter-spacing: 0.2em;
+  text-indent: 0.2em;
+  font-size: 0.82em;
+  color: var(--ink-faint);
+}
+
+/* --------------------------------------------------------------------------
+   8. Reading-progress rule
+   -------------------------------------------------------------------------- */
+
+.progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 20;
+  pointer-events: none;
+  background-color: rgba(75, 56, 32, 0.12);
+}
+
+.progress-bar {
+  display: block;
+  height: 100%;
+  width: 0;
+  background-color: var(--rubric);
+  opacity: 0.8;
+}
+
+/* --------------------------------------------------------------------------
+   9. Motion — entrance reveals, applied only when JS is running
+   -------------------------------------------------------------------------- */
+
+.js .reveal {
+  opacity: 0;
+  transform: translateY(9px);
+}
+
+.js .reveal.is-in {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.7s cubic-bezier(0.22, 0.61, 0.36, 1),
+              transform 0.7s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.js .masthead { animation: settle 1.05s cubic-bezier(0.22, 0.61, 0.36, 1) both; }
+
+@keyframes settle {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* --------------------------------------------------------------------------
+   10. Narrow screens
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 34rem) {
+  .site { padding-left: 0; padding-right: 0; }
+
+  .leaf {
+    border-left: none;
+    border-right: none;
+    min-height: 0;
+  }
+
+  .leaf::before,
+  .leaf::after { display: none; }
+
+  .leaf-body > p,
+  .leaf-notes li {
+    text-align: left;
+    hyphens: none;
+    -webkit-hyphens: none;
+  }
+
+  .doc-head + p::first-letter { font-size: 3.05em; }
+}
+
+/* --------------------------------------------------------------------------
+   11. Reduced motion
+   -------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  .js .reveal,
+  .js .reveal.is-in {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .js .masthead { animation: none; }
+
+  .leaf-notes li:target,
+  .fn-ref a:target { animation: none; background-color: rgba(140, 27, 18, 0.12); }
+
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   12. Focus & selection
+   -------------------------------------------------------------------------- */
+
+a:focus-visible {
+  outline: 2px solid var(--rubric);
+  outline-offset: 2px;
+}
+
+::selection {
+  background-color: rgba(140, 27, 18, 0.18);
+  color: var(--ink);
+}
+
+/* --------------------------------------------------------------------------
+   13. Print — one leaf per sheet
+   -------------------------------------------------------------------------- */
+
+@media print {
+  .progress { display: none; }
+
+  body { background: #fff; color: #000; font-size: 11pt; }
+
+  .site {
+    background: none;
+    padding: 0;
+    min-height: 0;
+  }
+
+  .site::before { display: none; }
+
+  .paper { gap: 0; }
+
+  .leaf {
+    max-width: none;
+    min-height: 0;
+    background: none;
+    border: none;
+    box-shadow: none;
+    padding: 0 0 1rem;
+    page-break-after: always;
+    break-after: page;
+  }
+
+  .leaf::before,
+  .leaf::after { display: none; }
+
+  .leaf:last-of-type { page-break-after: auto; break-after: auto; }
+
+  .js .reveal { opacity: 1; transform: none; }
+}
